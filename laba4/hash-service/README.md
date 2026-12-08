@@ -37,3 +37,40 @@
 ```bash
 sudo docker compose up --build -d
 ```
+
+**2. Проверка статуса:**
+```bash
+sudo docker compose ps
+```
+
+**3. Остановка:**
+```bash
+sudo docker compose down
+```
+
+## 🧪 Как проверить работу (Тестирование)
+
+**1. Отправка задачи**
+Отправляем текст на вычисление (через Nginx на порт 8080):
+```bash
+curl -X POST http://localhost:8080/submit -H "Content-Type: application/json" -d '{"text": "hello linux"}'
+```
+**Ответ:** {"handled_by":"<id_контейнера>","status":"queued","task_id":"<uuid>"}
+
+**2. Получение результата**
+Сразу после отправки запрос вернет:
+```bash
+curl http://localhost:8080/result/<uuid>
+# {"status":"processing","task_id":"<uuid>"}
+```
+Подождать 2-3 секунды и повторить запрос:
+```bash
+curl http://localhost:8080/result/<uuid>
+# {"hash":"<вернет хэш>","task_id":"<uuid>"}
+```
+
+**3. Демонстрация масштабирования (RabbitMQ)**
+Посмотреть логи воркеров:
+```bash
+sudo docker compose logs worker --tail=30
+```
